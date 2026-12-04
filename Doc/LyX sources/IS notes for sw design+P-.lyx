@@ -273,7 +273,7 @@ End
 \paperpagestyle default
 \tablestyle default
 \listings_params "language=Python,breaklines=true,showstringspaces=false,keepspaces=true,tabsize=4"
-\tracking_changes true
+\tracking_changes false
 \output_changes false
 \change_bars false
 \postpone_fragile_content false
@@ -299,8 +299,7 @@ Interaction spaces
 We refer to 
 \begin_inset CommandInset citation
 LatexCommand cite
-after "Sec.~2"
-key "IS2"
+key "IS1"
 literal "false"
 
 \end_inset
@@ -715,8 +714,7 @@ depending on the patient
  in the evolution equation (see 
 \begin_inset CommandInset citation
 LatexCommand cite
-after "Def.~8"
-key "IS2"
+key "IS1"
 literal "false"
 
 \end_inset
@@ -910,8 +908,8 @@ it corresponds to:
  see 
 \begin_inset CommandInset citation
 LatexCommand cite
-after "(2.4)"
-key "IS2"
+after "Sec.~2.7"
+key "IS1"
 literal "false"
 
 \end_inset
@@ -1200,8 +1198,8 @@ We model all the possible states of all the interacting entities with the space
  (see 
 \begin_inset CommandInset citation
 LatexCommand cite
-after "Sec.~3"
-key "IS2"
+after "Sec.~6"
+key "IS1"
 literal "false"
 
 \end_inset
@@ -1210,7 +1208,7 @@ literal "false"
 \end_layout
 
 \begin_layout Enumerate
-We wan to study the GEP in 
+We want to study the GEP in 
 \begin_inset Formula $\bar{M}$
 \end_inset
 
@@ -1290,8 +1288,8 @@ for normalizing the spaces of resources in order to obtain a meaningful probabil
  see 
 \begin_inset CommandInset citation
 LatexCommand cite
-after "Sec.~8.3.2"
-key "IS2"
+after "Sec.~11.3.2"
+key "IS1"
 literal "false"
 
 \end_inset
@@ -1393,8 +1391,8 @@ Finally,
  in 
 \begin_inset CommandInset citation
 LatexCommand cite
-after "Def.~6"
-key "IS2"
+after "Def.~11"
+key "IS1"
 literal "false"
 
 \end_inset
@@ -1599,7 +1597,7 @@ self.IS.is_static == True)
 \family typewriter
 e.x
 \family default
- which have to correspond to the constant value
+ which has to correspond to the constant value
 \family typewriter
  (numpy.ndarray
 \family default
@@ -1685,8 +1683,8 @@ We have to recall that propagators are interacting entities,
  cannot start (see axiom (CE) in 
 \begin_inset CommandInset citation
 LatexCommand cite
-after "Def.~5"
-key "IS2"
+after "Def.~9"
+key "IS1"
 literal "false"
 
 \end_inset
@@ -1701,13 +1699,26 @@ literal "false"
 \begin_inset Formula $i$
 \end_inset
 
-.
- In this way,
- also interactions can have a state 
-\begin_inset Formula $x_{r}(t)$
+ (see 
+\begin_inset CommandInset citation
+LatexCommand cite
+after "Def.~2"
+key "IS1"
+literal "false"
+
 \end_inset
 
- corresponding to the one of its propagator (and hence,
+).
+ In this way,
+ also interactions can have a state 
+\begin_inset Formula $x_{i}(t):=x_{\pr{i}}(t)$
+\end_inset
+
+ corresponding to its propagator 
+\begin_inset Formula $r=\pr{i}$
+\end_inset
+
+ (and hence,
  also interactions can have a dynamics through the EE).
 \end_layout
 
@@ -2089,8 +2100,8 @@ p.I[t]
  (see 
 \begin_inset CommandInset citation
 LatexCommand cite
-after "Sec.~2.4"
-key "IS2"
+after "Sec.~3.5"
+key "IS1"
 literal "false"
 
 \end_inset
@@ -2640,8 +2651,8 @@ p.nx(t,
  see 
 \begin_inset CommandInset citation
 LatexCommand cite
-after "Def.~6"
-key "IS2"
+after "Def.~11"
+key "IS1"
 literal "false"
 
 \end_inset
@@ -2796,8 +2807,8 @@ p.nx(t)[tau,
  as in 
 \begin_inset CommandInset citation
 LatexCommand cite
-after "(2.5)"
-key "IS2"
+after "Def.~11"
+key "IS1"
 literal "false"
 
 \end_inset
@@ -2831,8 +2842,8 @@ Sets
  of discrete or continuous time events (see 
 \begin_inset CommandInset citation
 LatexCommand cite
-after "Def.~3"
-key "IS2"
+after "Def.~6"
+key "IS1"
 literal "false"
 
 \end_inset
@@ -3081,7 +3092,7 @@ T.continuous[k,
 \end_layout
 
 \begin_layout Itemize
-The array represent disjoint intervals,
+The array represents disjoint intervals,
  i.e.
 \begin_inset space ~
 \end_inset
@@ -3102,6 +3113,24 @@ is None
 ,
  then this is the case of the set of time events that generates 
 \begin_inset Formula $t\mapsto\tarr{i}(t)$
+\end_inset
+
+ (recall that 
+\begin_inset Formula $\tarr{i}(t)$
+\end_inset
+
+ is 
+\emph on
+not
+\emph default
+ a clock function and is piecewise constant,
+ see 
+\begin_inset CommandInset citation
+LatexCommand cite
+after "Thm.~10"
+key "IS1"
+literal "false"
+
 \end_inset
 
 .
@@ -3637,7 +3666,7 @@ T_a:
 \family typewriter
 i.T_a 
 \family default
-is the set of discrete time events that generates the function 
+is the set of discrete time events that defines the function 
 \begin_inset Formula $\tarr{i}$
 \end_inset
 
@@ -4259,40 +4288,15 @@ literal "false"
 \end_inset
 
 Giordano P.,
- Interaction spaces I:
- Towards a unified mathematical theory of complex systems.
+ Interaction spaces:
+ A mathematical definition of complex adaptive systems.
  See 
 \begin_inset Flex URL
 status open
 
 \begin_layout Plain Layout
 
-http://www.mat.univie.ac.at/~giordap7/IS.pdf
-\end_layout
-
-\end_inset
-
-
-\end_layout
-
-\begin_layout Bibliography
-\begin_inset CommandInset bibitem
-LatexCommand bibitem
-key "IS2"
-literal "false"
-
-\end_inset
-
-Giordano P.,
- Interaction spaces II:
- A mathematical definition of complex adaptive systems as interaction spaces.
- See 
-\begin_inset Flex URL
-status open
-
-\begin_layout Plain Layout
-
-http://www.mat.univie.ac.at/~giordap7/IS_cas.pdf
+http://www.mat.univie.ac.at/~giordap7/IS_new.pdf
 \end_layout
 
 \end_inset

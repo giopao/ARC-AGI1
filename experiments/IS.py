@@ -20,7 +20,7 @@ class TimeEvents:
         min_discrete = min(valid_discrete, default=float("inf"))
         
         # --- 2. CONTINUOUS COMPONENT (INTERVALS) ---
-        # Extract lower bounds T.continuous[k, 0] and and upper bounds T.continuous[k, 1]
+        # Extract lower bounds T.continuous[k, 0] and upper bounds T.continuous[k, 1]
         t_k1 = self.continuous[:, 0]
         t_k2 = self.continuous[:, 1]
         
