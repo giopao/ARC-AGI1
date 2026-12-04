@@ -44,6 +44,8 @@
                             <button onclick="resetOutputGrid()">Reset grid</button>
                             <!-- NUOVO PULSANTE -->
                 				 <button onclick="saveCurrentGrid()" id="save_grid_btn">Save grid</button>
+                				 <button onclick="document.getElementById('load_grid_input').click()" id="load_grid_btn">Load grid</button>
+									 <input type="file" id="load_grid_input" accept=".json" style="display: none;" onchange="loadGridFromFile(event)" />
                         </div>
 
                         <div id="output_grid">
