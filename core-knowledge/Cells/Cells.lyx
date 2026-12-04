@@ -1,0 +1,434 @@
+#LyX 2.4 created this file. For more info see https://www.lyx.org/
+\lyxformat 620
+\begin_document
+\begin_header
+\save_transient_properties true
+\origin unavailable
+\textclass amsart
+\begin_preamble
+% PACKAGES %
+\usepackage{mathabx}
+\usepackage{pdfsync}
+\usepackage{graphics}
+\usepackage{epstopdf}
+\usepackage[all]{xy}
+\usepackage{amscd}
+
+                         
+%%%%% Paolo's macro %%%%%%%
+
+\newcommand{\xyR}[1]{ \makeatletter
+\xydef@\xymatrixrowsep@{#1} \makeatother} % end of \xyR
+% command \xyC to have more space between colums in diagrams
+\newcommand{\xyC}[1]{ \makeatletter
+\xydef@\xymatrixcolsep@{#1} \makeatother} % end of \xyC
+\entrymodifiers={++[ ][F]} % to have more space around objects in diagrams
+
+                                                     % ARROWS %
+\newcommand{\ra}{\longrightarrow}
+\newcommand{\xra}[1]{\xrightarrow{\ \ #1\ \ }} % extendible arrow
+\newcommand{\xrad}[1]{\xrightarrow{\displaystyle\ \ #1\ \ }} % extensible arrow in displaystyle
+
+    % MATHBBB %
+\newcommand{\field}[1]{\mathbb{#1}}
+\newcommand{\R}{\field{R}} % reals
+\newcommand{\Cx}{\field{C}} % complex numbers
+\newcommand{\FR}{{^\bullet\R}} % Fermat reals
+\newcommand{\N}{\field{N}} % naturals
+\newcommand{\hyperR}{{^*\R}} % hyperreals
+\newcommand{\Z}{\ensuremath{\mathbb{Z}}} % integers
+\newcommand{\Q}{\ensuremath{\mathbb{Q}}} % rationals
+
+% MATHCAL %
+\newcommand{\M}{\mathcal{M}}
+\newcommand{\mC}{\mathcal{C}}
+\newcommand{\mZ}{\mathcal{Z}}
+%\newcommand{\Cc}{\mathcal{C}}
+\newcommand{\D}{\mathcal{D}}
+\newcommand{\F}{\mathcal{F}}
+
+
+                                            % MATHEMATICAL SIMBOLS %
+
+\newcommand{\eps}{\varepsilon} % for the sake of brevity only
+\renewcommand{\phi}{\varphi} 
+\newcommand{\diff}[1]{\,\hbox{\rm d}#1} % dt,dx,... for integrals
+
+
+                                                 % CATEGORIES AND FUNCTORS %
+
+\DeclareMathOperator*{\colim}{colim} % colimit
+\newcommand{\Coo}{\mbox{\ensuremath{\mathcal{C}}}^{\infty}} % C infinity
+\DeclareMathOperator*{\Man}{{\bf Man}} % category of smooth manifolds
+\DeclareMathOperator{\Set}{{\bf Set}} % category of Sets
+\newcommand{\OR}{{\mathcal{O}}\mbox{$\R^\infty$}} % category of open sets in numerical spaces
+\newcommand{\FDiff}{\ext{\Diff}} %category of Fermat spaces
+\newcommand{\SFR}{{\bf S}\mbox{$\FR^\infty$}} % category of subsets of Fermat reals \FR and smooth maps
+\newcommand{\SRtil}{\text{\bf Set}_{\sss{\Rtil}}^\infty\!} % category of subsets of CGN
+\newcommand{\Top}{{\bf Top}} % category of topological spaces
+\newcommand{\Diff}{{\bf Dlg}} % diffeological spaces
+\newcommand{\Fr}{{\bf Fr}} % Froelicher spaces
+\newcommand{\HFr}{{\bf HFr}} % Hausdorff Froelicher spaces
+\newcommand{\LCS}{\text{\bf LCS}} % locally convex vector spaces and continuous linear maps
+\newcommand{\Con}{\text{\bf Con}} % convenient vector spaces and continuous linear maps
+\newcommand{\ConInf}{\Con{}^\infty} % convenient vector spaces and smooth maps
+\newcommand{\Fgen}{{\bf F}\Diff} % functionally generated diffeological spaces
+\newcommand{\TD}{\text{\rm T}_\text{\rm D}} % functor \Diff -> \Top "topological from diffeol"
+\newcommand{\DT}{\text{\rm D}_\text{\rm T}} % functor \Top -> \Diff "diffeol from topological"
+\newcommand{\DF}{\text{\rm D}_\text{\rm F}} % functor \Fr -> \Diff "diffeol from Frolicher"
+\newcommand{\FD}{\text{\rm F}_\text{\rm D}} % functor \Diff -> \Fr "Frolicher from diffeol"
+\newcommand{\FFG}{\text{\rm F}_\text{\rm FG}} % functor \Fgen -> \Fr "Frolicher from Fgen"
+\newcommand{\FGF}{\text{\rm FG}_\text{\rm F}} % functor \Fr -> \Fgen "Fgen from Frolicher"
+\newcommand{\DFG}{\text{\rm D}_\text{\rm FG}} % functor \Fgen -> \Diff "diffeol from Fgen"
+\newcommand{\FGD}{\text{\rm FG}_\text{\rm D}} % functor \Diff -> \Fgen "Fgen from diffeol"
+\newcommand{\FGM}{\text{\rm FG}_\text{\rm M}} % functor \Man -> \Fgen "Fgen from man"
+\newcommand{\Gcinf}{\mathcal{G}\cinfty} % generalized smooth functions
+\newcommand{\GDK}[1]{\mathcal{GD}_{#1}} % genearlized diffeological spaces
+%\newcommand{\GD}{\mathcal{GD}}
+
+    % FERMAT THEORY %
+
+\newcommand{\st}[1]{{#1^\circ}} % standard part map
+\newcommand{\In}[1]{\in_{_{\sss{#1}}}} % \in for generalized elements
+\newcommand{\InUp}[1]{\in^{\sss{#1}}} % \in for observables
+\newcommand{\Nil}{\mathcal{N}} % nilpotent functions
+\newcommand{\ext}[1]{{}^\bullet #1} % extension functor
+\newcommand{\equp}[1]{\displaystyle \mathop {\,=\,}^{ \sss{#1}}} % equality up to infinitesimal
+
+
+     % COLOMBEAU THEORY %
+
+\newcommand{\Rtil}{\widetilde \R} % real Colombeau generalized number
+\newcommand{\Ctil}{\widetilde \CC} % complex Colombeau generalized number
+\newcommand{\otilc}{\widetilde \Omega_c} % compactly supported points in Omega
+\newcommand{\gs}{\mathcal{G}^s} % special Colombeau algebra
+\newcommand{\Gs}{\boldsymbol{\mathcal{G}}^s} % special CA as a diffeological space
+\newcommand{\gf}{\mathcal{G}^e} % full CA
+\newcommand{\Gf}{\boldsymbol{\mathcal{G}}^e} % full CA as a diffeological space
+\newcommand{\ems}{\mathcal{E}^s_M} % moderate nets for the special CA
+\newcommand{\Ems}{\boldsymbol{\mathcal{E}}^s_M} % moderate nets for the special CA as a diffeological space
+\newcommand{\ns}{\mathcal{N}^s} % negligible nets for the special CA
+\newcommand{\emf}{\mathcal{E}^e_M} % moderate nets for the full CA
+\newcommand{\Emf}{\boldsymbol{\mathcal{E}}^e_M} % moderate nets for the full CA as a diffeological space
+\newcommand{\nf}{\mathcal{N}^e} % negligible nets for the full CA
+\newcommand{\Sball}{B^{{\scriptscriptstyle \text{\rm S}}}} % ball in the sharp topology
+\newcommand{\gss}{{\mathcal G}^{\text{\rm s}}} % special CA with roman s
+\newcommand{\gse}{{\mathcal G}^{\text{\rm e}}} % full CA with roman e
+\newcommand{\gsd}{{\mathcal G}^{\text{\rm d}}} % diffeomorphism invariant CA with roman d
+\newcommand{\gsh}{\hat{\mathcal{G}}} % algebra of asymptotic functions (NSA)
+\newcommand{\erm}{\text{\rm e}} % for having roman superscript in CAs
+\newcommand{\srm}{\text{\rm s}}
+\newcommand{\drm}{\text{\rm d}}
+\newcommand{\crm}{\text{\rm c}}
+\newcommand{\brm}{\text{\rm b}}
+\newcommand{\thick}[1]{\text{\rm th\!}\left(#1\right)} % thickening
+\newcommand{\sint}[1]{\langle#1\rangle} % strong internal set
+%\newcommand{\CtilInfty}{\widetilde{\boldsymbol{\mathcal{C}}}^\infty}
+\newcommand{\Eball}{B^{{\scriptscriptstyle \text{\rm E}}}} % ordinary Euclidean ball
+
+                                              % LOGICAL SYMBOLS %
+
+\newcommand{\ptind}{\displaystyle \mathop {\ldots\ldots\,}} % marks with smth over. Usage: \ptind^{...}
+\newcommand{\then}{\quad \Longrightarrow \quad} % implication
+\newcommand{\DIff}{ \quad\;\; :\!\iff \quad } % :iff by definition
+\newcommand{\IffD}{ \quad\;\; \iff \!\! \colon \quad } % iff: by definition
+
+%%%% Mike %%%%%
+
+\newcommand{\CC}{\mathbb C}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\maA}{\mathcal{A}}
+\newcommand{\maH}{\mathcal{H}}
+\newcommand{\maK}{\mathcal{K}}
+\newcommand{\maB}{\mathcal{B}}
+\newcommand{\maC}{\mathcal{C}}
+\newcommand{\maD}{\mathcal{D}}
+%\newcommand{\gp}{\Gamma}
+\newcommand{\maW}{\mathbb{W}}
+\newcommand{\mbH}{\mathbb{H}}
+\newcommand{\mbR}{\mathbb{R}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\Sch}{\mathscr{S}}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\maE}{\mathscr{E}}
+\newcommand{\maM}{\mathcal{M}}
+%\newcommand{\maE}{\mathcal{E}}
+\newcommand{\maF}{\mathcal{F}}
+\newcommand{\maG}{\mathcal{G}}
+\newcommand{\maN}{\mathcal{N}}
+\newcommand{\maU}{\mathcal{U}}
+\newcommand{\maL}{\mathcal{L}}
+\newcommand{\maI}{\mathcal{I}}
+\newcommand{\maT}{\mathcal{T}}
+\newcommand{\maV}{\mathcal{V}}
+\newcommand{\pdoM}{\Psi^{\infty}(M)/\Psi^{-\infty}(M)}
+\newcommand{\smooth}{\mathcal{C}^{\infty}}
+\newcommand{\graded}{\mathcal{G}\textrm{r}}
+\newcommand{\qnt}{\dot{q}(a)}
+\newcommand{\Op}{\operatorname{Op}}
+\newcommand{\ep}{\varepsilon}
+\newcommand{\bvec}[1]{\mbox{\boldmath$#1$}}
+\newcommand{\bx}{{\bf x}}
+\newcommand{\bxi}{\mbox{\boldmath$\xi$}}
+\newcommand{\bfeta}{\mbox{\boldmath$\eta$}s}
+\newcommand{\ip}[1]{\langle #1 \rangle}
+\newcommand{\bigip}[1]{\left\langle #1 \right\rangle}
+\newcommand{\gp}[1]{\Gamma^{\infty}(#1)}
+%\newcounter{theonum}[\Roman{chapter}]
+\newcommand{\ul}{\underline}
+\newcommand{\nl}{\newline}
+%\newcommand{\Rtil}{\widetilde \R}
+%\newcommand{\Ctil}{\widetilde \C}
+\newcommand{\todo}[1]{$\clubsuit$\ {\tt #1}\ $\clubsuit$}
+\newcommand{\Dom}{\mathrm{Dom}}
+\newcommand{\supp}{\mbox{supp}}
+\newcommand{\cinfty}{{\mathcal C}^\infty}
+\newcommand{\vphi}{\varphi}
+\newcommand{\comp}{\Subset}
+%\newcommand{\gs}{{\mathcal G}}
+%\newcommand{\ns}{{\mathcal N}}
+\newcommand{\esm}{{\mathcal E}_M}
+\newcommand{\maS}{\mathcal{S}}
+\newcommand{\hscomp}{H^s_{\mathrm{cp}}}
+\newcommand{\hsncomp}{H^{s_0}_{\mathrm{cp}}}
+\newcommand{\teps}{T_\eps(\sqrt{\Delta})}
+\newcommand{\lt}[1]{\|#1\|_{L^2(M)}}
+\newcommand{\WF}{\mathrm{WF}}
+\newcommand{\WFg}{\mathrm{WF}_g}
+\newcommand{\Om}{\Omega}
+%\newcommand{\otilc}{\widetilde \Omega_c}
+\newcommand{\obull}{\Omega^\bullet}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%% Lorenzo'S macro %%%
+
+\newcommand{\GsOm}{\mathcal{G}^{s}(\Omega)}
+\newcommand{\Ge}{\mathcal{G}^{e}(\Omega)}
+\newcommand{\B}{\mathcal{B}}
+%\newcommand{\Z}{\mathcal{Z}}
+\newcommand{\E}{\mathcal{E}_{M}(\mathcal{B},\mathcal{Z})}
+\newcommand{\NZ}{\mathcal{N}(\mathcal{Z})}
+%\newcommand{\field}[1]{\mathbb{#1}}
+%\newcommand{\R}{\field{R}}                   
+%\newcommand{\N}{\field{N}}  
+%\newcommand{\eps}{\varepsilon}
+\newcommand{\GBZ}{\mathcal{G}(\mathcal{B},\mathcal{Z},\Omega)}
+\newcommand{\be}{(b_{\eps})}
+\newcommand{\ue}{(u_{\eps})}
+\newcommand{\ve}{(v_{\eps})}
+\newcommand{\ze}{(z_{\eps})}
+\newcommand{\zie}{(z^{-1}_{\eps})}
+\newcommand{\re}{\rho_{\eps}}
+
+
+%%% Enxin's macro %%%
+
+\newcommand{\blank}{-}
+\newcommand{\CSh}{{\mathfrak{C}\mathrm{Sh}}} % concrete sheaves
+\newcommand{\CPre}{{\mathfrak{C}\mathrm{Pre}}} % concrete presheaves
+\newcommand{\Pre}{{\mathfrak{P}\mathrm{re}}} % presheaves
+\newcommand{\Sh}{{\mathfrak{S}\mathrm{h}}} % sheaves
+\end_preamble
+\use_default_options false
+\begin_modules
+theorems-ams
+eqs-within-sections
+figs-within-sections
+enumitem
+\end_modules
+\maintain_unincluded_children no
+\begin_local_layout
+Format 66
+Style Subjectclass
+    CopyStyle             Address
+    LatexName             subjclass[2020]
+    LabelString           "2020 Mathematics Subject Classification:"
+End
+\end_local_layout
+\language english
+\language_package none
+\inputencoding utf8
+\fontencoding default
+\font_roman "default" "default"
+\font_sans "default" "default"
+\font_typewriter "default" "default"
+\font_math "auto" "auto"
+\font_default_family default
+\use_non_tex_fonts false
+\font_sc false
+\font_roman_osf false
+\font_sans_osf false
+\font_typewriter_osf false
+\font_sf_scale 100 100
+\font_tt_scale 100 100
+\use_microtype false
+\use_dash_ligatures false
+\graphics default
+\default_output_format pdf2
+\output_sync 0
+\bibtex_command default
+\index_command default
+\paperfontsize default
+\spacing single
+\use_hyperref true
+\pdf_bookmarks true
+\pdf_bookmarksnumbered false
+\pdf_bookmarksopen false
+\pdf_bookmarksopenlevel 1
+\pdf_breaklinks false
+\pdf_pdfborder true
+\pdf_colorlinks true
+\pdf_backref false
+\pdf_pdfusetitle true
+\papersize default
+\use_geometry false
+\use_package amsmath 2
+\use_package amssymb 2
+\use_package cancel 1
+\use_package esint 1
+\use_package mathdots 0
+\use_package mathtools 1
+\use_package mhchem 0
+\use_package stackrel 1
+\use_package stmaryrd 1
+\use_package undertilde 1
+\cite_engine basic
+\cite_engine_type default
+\biblio_style plain
+\use_bibtopic false
+\use_indices false
+\paperorientation portrait
+\suppress_date false
+\justification true
+\use_refstyle 0
+\use_formatted_ref 0
+\use_minted 0
+\use_lineno 0
+\notefontcolor #ffaa00
+\index Index
+\shortcut idx
+\color #008000
+\end_index
+\secnumdepth 3
+\tocdepth 3
+\paragraph_separation indent
+\paragraph_indentation default
+\is_math_indent 0
+\math_numbering_side right
+\quotes_style english
+\dynamic_quotes 0
+\papercolumns 1
+\papersides 2
+\paperpagestyle default
+\tablestyle default
+\tracking_changes false
+\output_changes false
+\change_bars false
+\postpone_fragile_content false
+\html_math_output 0
+\html_css_as_file 0
+\html_be_strict false
+\docbook_table_output 0
+\docbook_mathml_prefix 1
+\end_header
+
+\begin_body
+
+\begin_layout Title
+Cells
+\end_layout
+
+\begin_layout Section
+Examples with maximal dopamine
+\end_layout
+
+\begin_layout Enumerate
+all cells have maximal dopamine
+\end_layout
+
+\begin_layout Section
+Examples with lower dopamine:
+\end_layout
+
+\begin_layout Enumerate
+no cell has lower dopamine
+\end_layout
+
+\begin_layout Section
+Internal entities
+\end_layout
+
+\begin_layout Enumerate
+there are no internal entities
+\end_layout
+
+\begin_layout Section
+State variables
+\end_layout
+
+\begin_layout Enumerate
+abstract description:
+ 
+\family typewriter
+Cell
+\end_layout
+
+\begin_layout Enumerate
+color
+\end_layout
+
+\begin_layout Enumerate
+coordinate
+\end_layout
+
+\begin_layout Section
+Internal interactions
+\end_layout
+
+\begin_layout Enumerate
+there are no internal interactions
+\end_layout
+
+\begin_layout Section
+Abstractions
+\end_layout
+
+\begin_layout Enumerate
+as entity:
+ 
+\family typewriter
+Cells
+\end_layout
+
+\begin_layout Enumerate
+
+\family typewriter
+Cells 
+\begin_inset Formula $\xra{\text{in}}\mathcal{I}_{k}$
+\end_inset
+
+
+\family default
+ or 
+\family typewriter
+Cells 
+\begin_inset Formula $\xra{\text{in}}\mathcal{S}_{k}$
+\end_inset
+
+
+\family default
+ whenever we find a 
+\family typewriter
+Cells
+\end_layout
+
+\begin_layout Section
+Remarks and special cases
+\end_layout
+
+\begin_layout Enumerate
+none
+\end_layout
+
+\end_body
+\end_document
