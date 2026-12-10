@@ -1,11 +1,14 @@
+from rows import find_rows
+
 def run_tests():
     # Test 1: Solid Rectangle Block (Constraints 2, 3, 10)
     # A 3x4 block of color 2 should yield 3 separate rows of length 4.
-    grid_rect = [,
- ,
- ,
- ,
- ,
+    grid_rect = [
+        [0, 0, 0, 0, 0, 0],
+        [0, 2, 2, 2, 2, 0],
+        [0, 2, 2, 2, 2, 0],
+        [0, 2, 2, 2, 2, 0],
+        [0, 0, 0, 0, 0, 0],
     ]
     res_rect = find_rows(grid_rect)
     assert len(res_rect) == 3
@@ -23,9 +26,10 @@ def run_tests():
 
     # Test 3: T-Shape and Single-Cell Width Filtering (Constraints 7 & 10)
     # Top bar of T has length 3 (valid), vertical stem has width 1 (ignored)
-    grid_t_shape = [,
- ,
- ,
+    grid_t_shape = [
+        [5, 5, 5],
+        [0, 5, 0],
+        [0, 5, 0],
     ]
     res_t = find_rows(grid_t_shape)
     assert len(res_t) == 1
@@ -34,9 +38,10 @@ def run_tests():
 
     # Test 4: U-Shape & L-Shape (Constraint 10)
     # U-shape: top two tips have width 1 (ignored), bottom base has width 3 (valid)
-    grid_u_shape = [,
- ,
- ,
+    grid_u_shape = [
+        [7, 0, 7],
+        [7, 0, 7],
+        [7, 7, 7],
     ]
     res_u = find_rows(grid_u_shape)
     assert len(res_u) == 1
@@ -45,9 +50,10 @@ def run_tests():
 
     # Test 5: Non-Black Background Independence & Black Exclusion (Constraints 8 & 9)
     # Grid is mostly color 8 ("background"), with a black (0) row of length 3 inside
-    grid_bg = [,
- ,
- ,
+    grid_bg = [
+        [8, 8, 8, 8],
+        [8, 0, 0, 0],
+        [8, 8, 8, 8],
     ]
     res_bg = find_rows(grid_bg)
     # Row 0: [8,8,8,8] (len 4)

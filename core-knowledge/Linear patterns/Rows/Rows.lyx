@@ -456,7 +456,7 @@ Prompt
 \end_layout
 
 \begin_layout Standard
-Consider a two-dimensional matrix (similar to those in the ARC-AGI dataset) containing integers between 0 and 9,
+Consider a two-dimensional matrix NDArray (similar to those in the ARC-AGI dataset) containing integers between 0 and 9,
  which represent various colors.
  Write a Python function that identifies the presence of "rows" within the matrix.
  The program must adhere to the following constraints:

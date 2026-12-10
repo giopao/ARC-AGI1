@@ -1,5 +1,7 @@
+import numpy as np
 from dataclasses import dataclass, field
-from typing import Dict, List, Tuple
+from typing import Dict
+from numpy.typing import NDArray
 
 
 @dataclass
@@ -11,11 +13,11 @@ class Row:
     row_index: int
     start_col: int
     end_col: int
-    coordinates: List[Tuple[int, int]]
+    coordinates: NDArray[np.int_]
     abstract_description: str = field(default="Rows", init=False)
 
 
-def find_rows(matrix: List[List[int]]) -> Dict[str, Row]:
+def find_rows(matrix: NDArray[np.int_]) -> Dict[str, Row]:
     """Identifies all horizontal monocolor rows of length >= 2 (excluding color 0)
 
     within a 2D integer matrix.
@@ -26,11 +28,9 @@ def find_rows(matrix: List[List[int]]) -> Dict[str, Row]:
     Returns:
         A dictionary mapping unique row IDs (e.g., "row_0") to Row objects.
     """
-    if not matrix or not matrix[0]:
-        return {}
-
-    num_rows = len(matrix)
-    num_cols = len(matrix[0])
+ 
+    num_rows = matrix.shape[0]
+    num_cols = matrix.shape[1]
     detected_rows: Dict[str, Row] = {}
     row_counter = 0
 
