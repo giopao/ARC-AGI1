@@ -7,10 +7,12 @@
     background-color: #000;
     font-size: 0.7em;
     text-align: center;
+    box-sizing: border-box;
 }
 
 .row {
     clear: both;
+    white-space: nowrap;
 }
 
 .symbol_0 {
@@ -91,3 +93,38 @@
     margin: 20px;
 }
 
+/* Contenitore della griglia con spazio per le coordinate */
+.grid_with_coords {
+    position: relative;
+    display: inline-block;
+    padding-top: 22px;  /* Spazio per le ascisse in alto */
+    padding-left: 24px; /* Spazio per le ordinate a sinistra */
+    box-sizing: border-box;
+}
+
+/* Nasconde le coordinate quando la checkbox è deselezionata */
+.hide-coords .coord-label {
+    display: none;
+}
+
+.coord-label {
+    position: absolute;
+    font-family: monospace;
+    font-size: 11px;
+    color: #555;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    user-select: none;
+    pointer-events: none;
+}
+
+.coord-x {
+    top: 2px;
+    height: 18px;
+}
+
+.coord-y {
+    left: 2px;
+    width: 20px;
+}

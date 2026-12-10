@@ -382,6 +382,20 @@ $(document).ready(function () {
             }
         }
     });
+    
+    $('#show_coordinates').change(function() {
+        if ($(this).is(':checked')) {
+            $('body').removeClass('hide-coords');
+        } else {
+            $('body').addClass('hide-coords');
+        }
+    });
+
+    // 2. Sincronizza lo stato iniziale della checkbox e disegna le coordinate sulla griglia 3x3 iniziale:
+    if (!$('#show_coordinates').is(':checked')) {
+        $('body').addClass('hide-coords');
+    }
+    renderGridCoordinates($('#output_grid .edition_grid'), CURRENT_OUTPUT_GRID.height, CURRENT_OUTPUT_GRID.width);
 });
 
 function loadGridFromFile(event) {
@@ -423,3 +437,5 @@ function loadGridFromFile(event) {
     };
     reader.readAsText(file);
 }
+
+

@@ -66,12 +66,18 @@ function convertSerializedGridToGridObject(values) {
 }
 
 function fitCellsToContainer(jqGrid, height, width, containerHeight, containerWidth) {
-    candidate_height = Math.floor((containerHeight - height) / height);
-    candidate_width = Math.floor((containerWidth - width) / width);
+    // Sottrae lo spazio riservato alle etichette delle coordinate (22px in alto, 24px a sinistra)
+    var availableHeight = containerHeight - 22;
+    var availableWidth = containerWidth - 24;
+
+    candidate_height = Math.floor((availableHeight - height) / height);
+    candidate_width = Math.floor((availableWidth - width) / width);
     size = Math.min(candidate_height, candidate_width);
     size = Math.min(MAX_CELL_SIZE, size);
     jqGrid.find('.cell').css('height', size + 'px');
     jqGrid.find('.cell').css('width', size + 'px');
+
+    renderGridCoordinates(jqGrid, height, width);
 }
 
 function fillJqGridWithData(jqGrid, dataGrid) {
@@ -155,4 +161,42 @@ function infoMsg(msg) {
     $('#info_display').html(msg);
     $('#info_display').show();
     $('#info_display').fadeOut(5000);
+}
+
+function renderGridCoordinates(jqGrid, height, width) {
+    // Assicura che il genitore abbia la classe per il padding
+    var wrapper = jqGrid.parent();
+    if (!wrapper.hasClass('grid_with_coords')) {
+        jqGrid.wrap('<div class="grid_with_coords"></div>');
+        wrapper = jqGrid.parent();
+    }
+    wrapper.find('.coord-label').remove();
+
+    // Calcola la dimensione attuale delle celle (si adatta allo zoom/ridimensionamento)
+    var firstCell = jqGrid.find('.cell').first();
+    if (!firstCell.length) return;
+    var cellW = firstCell.outerWidth();
+    var cellH = firstCell.outerHeight();
+    var offsetLeft = jqGrid.position().left;
+    var offsetTop = jqGrid.position().top;
+
+    // Ascisse (X) appena fuori dal bordo superiore
+    for (var x = 0; x < width; x++) {
+        $('<div class="coord-label coord-x">' + x + '</div>')
+            .css({
+                left: (offsetLeft + x * cellW) + 'px',
+                width: cellW + 'px'
+            })
+            .appendTo(wrapper);
+    }
+
+    // Ordinate (Y) appena fuori dal bordo sinistro
+    for (var y = 0; y < height; y++) {
+        $('<div class="coord-label coord-y">' + y + '</div>')
+            .css({
+                top: (offsetTop + y * cellH) + 'px',
+                height: cellH + 'px'
+            })
+            .appendTo(wrapper);
+    }
 }

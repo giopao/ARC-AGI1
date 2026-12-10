@@ -4,9 +4,24 @@ body {
 }
 
 #workspace {
-    width: 1410px;
+    width: 1440px; /* Aumentato da 1410px */
     margin-left: auto;
     margin-right: auto;
+}
+
+#evaluation_view {
+    float: left;
+    width: 960px; /* Aumentato da 930px */
+    margin: 10px;
+    margin-left: 5px;
+    background-color: #d5d5d5;
+    min-height: 850px;
+}
+
+#evaluation_output_editor {
+    float: left;
+    width: 530px; /* Aumentato da 500px */
+    margin-bottom: 20px;
 }
 
 #demonstration_examples_view {
@@ -117,14 +132,15 @@ input, button {
 /*Task demonstration*/
 
 .pair_preview {
-    height: 200px;
+    height: 230px; /* Aumentato per ospitare le ascisse in alto */
     padding: 5px;
     border-bottom: solid 1px #a1a1a1;
 }
-.input_preview {
+.output_preview {
     height: 200px;
     width: 200px;
     float: left;
+    margin-left: 15px; /* Ridotto per compensare i 24px delle ordinate */
 }
 .output_preview {
     height: 200px;

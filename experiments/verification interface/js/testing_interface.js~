@@ -255,19 +255,23 @@ function initializeSelectable() {
     }
     toolMode = $('input[name=tool_switching]:checked').val();
     if (toolMode == 'select') {
-        infoMsg('Select some cells and click on a color to fill in, or press C to copy');
-        $('.selectable_grid').selectable(
-            {
-                autoRefresh: false,
-                filter: '> .row > .cell',
-                start: function(event, ui) {
+    infoMsg('Select some cells and click on a color to fill in, or press C to copy');
+    $('.selectable_grid').selectable(
+        {
+            autoRefresh: false,
+            filter: '> .row > .cell',
+            start: function(event, ui) {
+                // Se NON stai premendo Ctrl (Windows/Linux) e NON stai premendo Cmd (Mac)
+                if (!event.ctrlKey && !event.metaKey) {
+                    // Rimuove la selezione precedente solo se Ctrl/Cmd non è premuto
                     $('.ui-selected').each(function(i, e) {
                         $(e).removeClass('ui-selected');
                     });
                 }
             }
-        );
-    }
+        }
+    );
+}
 }
 
 // Initial event binding.
@@ -379,3 +383,43 @@ $(document).ready(function () {
         }
     });
 });
+
+function loadGridFromFile(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+
+    const reader = new FileReader();
+    reader.onload = function(e) {
+        try {
+            const parsed = JSON.parse(e.target.result);
+            
+            // Estrae la matrice 2D sia se è un array diretto, sia se è incapsulata in un oggetto JSON
+            let gridData = Array.isArray(parsed) ? parsed : (parsed.grid || parsed.output || parsed.input);
+
+            // Validazione di base della struttura della griglia ARC (matrice non vuota)
+            if (!Array.isArray(gridData) || gridData.length === 0 || !Array.isArray(gridData[0])) {
+                alert("Non valid JSON");
+                return;
+            }
+
+            const height = gridData.length;
+            const width = gridData[0].length;
+
+            // 1. Aggiorna la variabile globale della griglia corrente (usa la classe Grid di common.js)
+            CURRENT_OUTPUT_GRID = new Grid(height, width, gridData);
+
+            // 2. Aggiorna il campo di testo delle dimensioni (es. "5x5") nell'interfaccia
+            $('#output_grid_size').val(height + 'x' + width);
+
+            // 3. Ridisegna la griglia nell'editor HTML mantenendo attivi tutti gli eventi di modifica
+            syncFromDataGridToEditionGrid();
+
+        } catch (err) {
+            alert("Error reading JSON file: " + err.message);
+        } finally {
+            // Resetta l'input per permettere di ricaricare anche lo stesso file più volte
+            event.target.value = '';
+        }
+    };
+    reader.readAsText(file);
+}
