@@ -343,7 +343,7 @@ Examples with maximal dopamine
 \end_layout
 
 \begin_layout Enumerate
-An diagonal line having only one color
+A diagonal line having only one color
 \end_layout
 
 \begin_layout Section
@@ -367,14 +367,72 @@ State variables
 \end_layout
 
 \begin_layout Enumerate
-abstract description:
- 
+
 \family typewriter
-Diagonals
+abstract_description
+\family default
+:
+ equal to the string 
+\family typewriter
+'Diagonals'
+\family default
+ (plural);
 \end_layout
 
 \begin_layout Enumerate
+
+\family typewriter
 length
+\family default
+:
+ the length of the diagonal as 
+\family typewriter
+int
+\end_layout
+
+\begin_layout Enumerate
+
+\family typewriter
+color
+\family default
+:
+ the color of the diagonal as 
+\family typewriter
+int
+\end_layout
+
+\begin_layout Enumerate
+
+\family typewriter
+first_cell
+\family default
+:
+ the coordinates of the diagonal's cell having the lowest value of abscissa as 
+\family typewriter
+int
+\end_layout
+
+\begin_layout Enumerate
+
+\family typewriter
+last_cell:
+
+\family default
+ the coordinates of the diagonal's cell having the highest value of abscissa as 
+\family typewriter
+int
+\end_layout
+
+\begin_layout Enumerate
+
+\family typewriter
+coordinates
+\family default
+:
+ the coordinates of each cell of the diagonal as 
+\family typewriter
+List[Tuple[int,
+ int]]
 \end_layout
 
 \begin_layout Section
@@ -431,6 +489,24 @@ Diagonals
  LinearPatterns
 \end_layout
 
+\begin_layout Enumerate
+
+\family typewriter
+Main-diagonals 
+\begin_inset Formula $\xra{\text{included}}$
+\end_inset
+
+ Diagonals
+\family default
+ and 
+\family typewriter
+Anti-diagonals 
+\begin_inset Formula $\xra{\text{included}}$
+\end_inset
+
+ Diagonals
+\end_layout
+
 \begin_layout Section
 Remarks and special cases
 \end_layout
@@ -443,6 +519,269 @@ In this implementation,
 
 \begin_layout Enumerate
 A diagonal must have at least two cells
+\end_layout
+
+\begin_layout Enumerate
+More generic 
+\begin_inset Quotes eld
+\end_inset
+
+straight lines
+\begin_inset Quotes erd
+\end_inset
+
+ (e.g.
+ two vertical cells followed by one horizontal cell) are not included in the present core-knowledge
+\end_layout
+
+\begin_layout Section
+Prompt
+\end_layout
+
+\begin_layout Standard
+Write a Python program that takes the following as input:
+\end_layout
+
+\begin_layout Enumerate
+A two-dimensional matrix NDArray called 
+\family typewriter
+'grid'
+\family default
+ (similar to those in the ARC-AGI dataset) containing integers between 0 and 9,
+ which represent various colors.
+\end_layout
+
+\begin_layout Enumerate
+A boolean matrix called 
+\family typewriter
+'where_grid'
+\family default
+ having the same dimensions of 
+\family typewriter
+'grid'.
+\end_layout
+
+\begin_layout Standard
+The Python function must identifies the presence of "diagonals" within the submatrix of 
+\family typewriter
+grid
+\family default
+ where the boolean matrix 
+\family typewriter
+where_grid
+\family default
+ is 
+\family typewriter
+True
+\family default
+,
+ and must adhere to the following constraints:
+\end_layout
+
+\begin_layout Enumerate
+In 2D matrix indexing 
+\family typewriter
+(row,
+ col)
+\family default
+,
+ diagonals satisfy equation 
+\family typewriter
+col = row + k 
+\family default
+(main diagonal moving top-left to bottom-right) or equation 
+\family typewriter
+col = -row + k 
+\family default
+(anti-diagonal moving bottom-left to top-right),
+ and consist of a single color.
+\end_layout
+
+\begin_layout Enumerate
+The entries in the input matrix are referred to as "cells," and diagonals must have a thickness of exactly one cell;
+ diagonal structures with a thickness greater than one cell are not considered diagonals,
+ but they may include more touching diagonals and the program has to recognize all of them.
+\end_layout
+
+\begin_layout Enumerate
+Distinct diagonals may touch one another (also at an angle) and may share the same color.
+ For example,
+ in a rectangle block of one single color,
+ the program has to recognize all the included diagonals,
+ all having this color.
+\end_layout
+
+\begin_layout Enumerate
+Another diagonal may be attached to the same diagonal line as an existing diagonal,
+ provided that the second diagonal is of a different color.
+\end_layout
+
+\begin_layout Enumerate
+The program must output a dictionary of "diagonal" objects,
+ containing all the diagonals identified within the given matrix.
+ The keys of this dictionary are integer number starting from 0
+\end_layout
+
+\begin_layout Enumerate
+A diagonal can touch the borders of the input 
+\family typewriter
+grid
+\family default
+ matrix.
+\end_layout
+
+\begin_layout Enumerate
+A diagonal must have at least two cells,
+ otherwise it is not a diagonal,
+ but it can be more touching diagonals.
+\end_layout
+
+\begin_layout Enumerate
+The algorithm must not depend on the background color.
+\end_layout
+
+\begin_layout Enumerate
+Do not include black diagonals.
+\end_layout
+
+\begin_layout Enumerate
+In blocks or shapes (such as rectangles,
+ blocks or L,
+ U,
+ T,
+ I forms) the program has to identify included diagonals.
+\end_layout
+
+\begin_layout Enumerate
+Use a 1D Run-Length Encoding scan across each diagonal slice of the 2D submatrix of 
+\family typewriter
+grid
+\family default
+ where 
+\family typewriter
+where_grid
+\family default
+ is 
+\family typewriter
+True
+\end_layout
+
+\begin_layout Enumerate
+Output of the function:
+ Each diagonal object must include the following attributes:
+\end_layout
+
+\begin_deeper
+\begin_layout Enumerate
+
+\family typewriter
+abstract_description
+\family default
+:
+ equal to the string 
+\family typewriter
+'Diagonals'
+\family default
+ (plural);
+\end_layout
+
+\begin_layout Enumerate
+
+\family typewriter
+type
+\family default
+:
+ equal to the string 
+\family typewriter
+'Main-diagonals'
+\family default
+ or 
+\family typewriter
+'Anti-diagonals'
+\family default
+ depending on their type
+\end_layout
+
+\begin_layout Enumerate
+
+\family typewriter
+intercept
+\family default
+:
+ the value of 
+\family typewriter
+k
+\family default
+ in the equation 
+\family typewriter
+col = row + k
+\family default
+ (for main diagonals) or 
+\family typewriter
+col = -row + k
+\family default
+ (for anti-diagonals)
+\end_layout
+
+\begin_layout Enumerate
+
+\family typewriter
+length
+\family default
+:
+ the length of the diagonal as 
+\family typewriter
+int
+\end_layout
+
+\begin_layout Enumerate
+
+\family typewriter
+color
+\family default
+:
+ the color of the diagonal as 
+\family typewriter
+int
+\end_layout
+
+\begin_layout Enumerate
+
+\family typewriter
+first_cell
+\family default
+:
+ the coordinates of the diagonal's cell having the lowest value of abscissa as 
+\family typewriter
+int
+\end_layout
+
+\begin_layout Enumerate
+
+\family typewriter
+last_cell:
+
+\family default
+ the coordinates of the diagonal's cell having the highest value of abscissa as 
+\family typewriter
+int
+\end_layout
+
+\begin_layout Enumerate
+
+\family typewriter
+coordinates
+\family default
+:
+ the coordinates of each cell of the diagonal as 
+\family typewriter
+List[Tuple[int,
+ int]]
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+Include in your answer a detailed description of the implemented algorithm and possible tests in code containing tests examples.
 \end_layout
 
 \end_body
