@@ -268,6 +268,8 @@ End
 \output_sync 0
 \bibtex_command default
 \index_command default
+\float_placement class
+\float_alignment class
 \paperfontsize default
 \spacing single
 \use_hyperref true
@@ -281,7 +283,7 @@ End
 \pdf_backref false
 \pdf_pdfusetitle true
 \papersize default
-\use_geometry false
+\use_geometry true
 \use_package amsmath 2
 \use_package amssymb 2
 \use_package cancel 1
@@ -309,6 +311,10 @@ End
 \shortcut idx
 \color #008000
 \end_index
+\leftmargin 2cm
+\topmargin 2cm
+\rightmargin 2cm
+\bottommargin 2cm
 \secnumdepth 3
 \tocdepth 3
 \paragraph_separation indent
@@ -367,14 +373,72 @@ State variables
 \end_layout
 
 \begin_layout Enumerate
-abstract description:
- 
+
 \family typewriter
-Rows
+abstract_description
+\family default
+:
+ equal to the string 
+\family typewriter
+'Columns'
+\family default
+ (plural);
 \end_layout
 
 \begin_layout Enumerate
+
+\family typewriter
 length
+\family default
+:
+ the length of the column as 
+\family typewriter
+int
+\end_layout
+
+\begin_layout Enumerate
+
+\family typewriter
+color
+\family default
+:
+ the color of the column as 
+\family typewriter
+int
+\end_layout
+
+\begin_layout Enumerate
+
+\family typewriter
+column_index
+\family default
+:
+ the column's index as 
+\family typewriter
+int
+\end_layout
+
+\begin_layout Enumerate
+
+\family typewriter
+end_row
+\family default
+:
+ the ending row as 
+\family typewriter
+int
+\end_layout
+
+\begin_layout Enumerate
+
+\family typewriter
+coordinates
+\family default
+:
+ the coordinates of each cell of the column as 
+\family typewriter
+List[Tuple[int,
+ int]]
 \end_layout
 
 \begin_layout Section
@@ -443,6 +507,197 @@ In this implementation,
 
 \begin_layout Enumerate
 A column must have at least two cells
+\end_layout
+
+\begin_layout Section
+Prompt
+\end_layout
+
+\begin_layout Standard
+Write a Python program that takes the following as input:
+\end_layout
+
+\begin_layout Enumerate
+A two-dimensional matrix NDArray called 
+\family typewriter
+'grid'
+\family default
+ (similar to those in the ARC-AGI dataset) containing integers between 0 and 9,
+ which represent various colors.
+\end_layout
+
+\begin_layout Enumerate
+A boolean matrix called 
+\family typewriter
+'where_grid'
+\family default
+ having the same dimensions of 
+\family typewriter
+'grid'.
+\end_layout
+
+\begin_layout Standard
+The Python function must identifies the presence of "columns" within the submatrix of 
+\family typewriter
+grid
+\family default
+ where the boolean matrix 
+\family typewriter
+where_grid
+\family default
+ is 
+\family typewriter
+True
+\family default
+,
+ and must adhere to the following constraints:
+\end_layout
+
+\begin_layout Enumerate
+Columns are strictly vertical and consist of a single color.
+\end_layout
+
+\begin_layout Enumerate
+The entries in the input matrix are referred to as "cells," and columns must have a thickness of exactly one cell;
+ vertical structures with a thickness greater than one cell are not considered columns,
+ but they may include more touching columns and the program has to recognize all of them.
+\end_layout
+
+\begin_layout Enumerate
+Distinct columns may touch one another (also at an angle) and may share the same color.
+ For example,
+ in a rectangle block of one single color,
+ the program has to recognize all the included columns,
+ all having this color.
+\end_layout
+
+\begin_layout Enumerate
+Another column may be attached to the same vertical line as an existing column,
+ provided that the second column is of a different color.
+\end_layout
+
+\begin_layout Enumerate
+The program must output a dictionary of "column" objects,
+ containing all the columns identified within the given matrix.
+\end_layout
+
+\begin_layout Enumerate
+A column can touch the borders of the input matrix.
+\end_layout
+
+\begin_layout Enumerate
+A column must have at least two cells,
+ otherwise it is not a column,
+ but it can be more touching columns.
+\end_layout
+
+\begin_layout Enumerate
+The algorithm must not depend on the background color.
+\end_layout
+
+\begin_layout Enumerate
+Do not include black columns.
+\end_layout
+
+\begin_layout Enumerate
+In blocks or shapes (such as rectangles or L,
+ U,
+ T,
+ I forms) the program has to identify included columns.
+\end_layout
+
+\begin_layout Enumerate
+Use a 1D Run-Length Encoding scan across each vertical slice of the 2D submatrix of 
+\family typewriter
+grid
+\family default
+ where 
+\family typewriter
+where_grid
+\family default
+ is 
+\family typewriter
+True
+\end_layout
+
+\begin_layout Enumerate
+Output of the function:
+ Each column object must include the following attributes:
+\end_layout
+
+\begin_deeper
+\begin_layout Enumerate
+
+\family typewriter
+abstract_description
+\family default
+:
+ equal to the string 
+\family typewriter
+'Columns'
+\family default
+ (plural);
+\end_layout
+
+\begin_layout Enumerate
+
+\family typewriter
+length
+\family default
+:
+ the length of the column as 
+\family typewriter
+int
+\end_layout
+
+\begin_layout Enumerate
+
+\family typewriter
+color
+\family default
+:
+ the color of the column as 
+\family typewriter
+int
+\end_layout
+
+\begin_layout Enumerate
+
+\family typewriter
+column_index
+\family default
+:
+ the column's index as 
+\family typewriter
+int
+\end_layout
+
+\begin_layout Enumerate
+
+\family typewriter
+end_row
+\family default
+:
+ the ending row as 
+\family typewriter
+int
+\end_layout
+
+\begin_layout Enumerate
+
+\family typewriter
+coordinates
+\family default
+:
+ the coordinates of each cell of the column as 
+\family typewriter
+List[Tuple[int,
+ int]]
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+Include in your answer a detailed description of the implemented algorithm and possible tests.
 \end_layout
 
 \end_body
