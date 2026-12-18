@@ -1,0 +1,4 @@
+Write a Python program that takes the following as input: 
+1) A two-dimensional NDArray called `grid`. 
+2) A dictionary where the keys are strings and the values are objects, each possessing a `coordinates` attribute of type `List[Tuple[int, int]]`, containing integers between 0 and 9 that represent the various ARC-AGI colors. 
+The program must display a matrix in a separate window—matching the dimensions of `grid`—that shows all the provided `coordinates`, each rendered in its corresponding color. It must also be possible to save the displayed image to disk.
