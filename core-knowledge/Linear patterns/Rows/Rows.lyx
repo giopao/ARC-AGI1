@@ -373,14 +373,72 @@ State variables
 \end_layout
 
 \begin_layout Enumerate
-abstract description:
- 
+
 \family typewriter
-Rows
+abstract_description
+\family default
+:
+ equal to the string 
+\family typewriter
+'Rows'
+\family default
+ (plural);
 \end_layout
 
 \begin_layout Enumerate
+
+\family typewriter
 length
+\family default
+:
+ the length of the row as 
+\family typewriter
+int
+\end_layout
+
+\begin_layout Enumerate
+
+\family typewriter
+color
+\family default
+:
+ the color of the row as 
+\family typewriter
+int
+\end_layout
+
+\begin_layout Enumerate
+
+\family typewriter
+row_index
+\family default
+:
+ the row's index as 
+\family typewriter
+int
+\end_layout
+
+\begin_layout Enumerate
+
+\family typewriter
+end_col
+\family default
+:
+ the ending column as 
+\family typewriter
+int
+\end_layout
+
+\begin_layout Enumerate
+
+\family typewriter
+coordinates
+\family default
+:
+ the coordinates of each cell of the row as 
+\family typewriter
+List[Tuple[int,
+ int]]
 \end_layout
 
 \begin_layout Section
@@ -456,10 +514,43 @@ Prompt
 \end_layout
 
 \begin_layout Standard
-Consider a two-dimensional matrix NDArray (similar to those in the ARC-AGI dataset) containing integers between 0 and 9,
+Write a Python program that takes the following as input:
+\end_layout
+
+\begin_layout Enumerate
+A two-dimensional matrix NDArray called 
+\family typewriter
+'grid'
+\family default
+ (similar to those in the ARC-AGI dataset) containing integers between 0 and 9,
  which represent various colors.
- Write a Python function that identifies the presence of "rows" within the matrix.
- The program must adhere to the following constraints:
+\end_layout
+
+\begin_layout Enumerate
+A boolean matrix called 
+\family typewriter
+'where_grid'
+\family default
+ having the same dimensions of 
+\family typewriter
+'grid'.
+\end_layout
+
+\begin_layout Standard
+The Python function must identifies the presence of "rows" within the submatrix of 
+\family typewriter
+grid
+\family default
+ where 
+\family typewriter
+where_grid
+\family default
+ is 
+\family typewriter
+True
+\family default
+,
+ and must adhere to the following constraints:
 \end_layout
 
 \begin_layout Enumerate
@@ -516,17 +607,92 @@ In blocks or shapes (such as rectangles or L,
 \end_layout
 
 \begin_layout Enumerate
-Each row object must include the following attributes:
+Use a 1D Run-Length Encoding scan across each vertical slice of the 2D submatrix of 
+\family typewriter
+grid
+\family default
+ where 
+\family typewriter
+where_grid
+\family default
+ is 
+\family typewriter
+True
+\end_layout
+
+\begin_layout Enumerate
+Output of the function:
+ Each row object must include the following attributes:
 \end_layout
 
 \begin_deeper
 \begin_layout Enumerate
-`abstract_description`,
- set to the string "Rows" (plural);
+
+\family typewriter
+abstract_description
+\family default
+:
+ equal to the string 
+\family typewriter
+'Rows'
+\family default
+ (plural);
 \end_layout
 
 \begin_layout Enumerate
-the length of the row.
+
+\family typewriter
+length
+\family default
+:
+ the length of the row as 
+\family typewriter
+int
+\end_layout
+
+\begin_layout Enumerate
+
+\family typewriter
+color
+\family default
+:
+ the color of the row as 
+\family typewriter
+int
+\end_layout
+
+\begin_layout Enumerate
+
+\family typewriter
+row_index
+\family default
+:
+ the row's index as 
+\family typewriter
+int
+\end_layout
+
+\begin_layout Enumerate
+
+\family typewriter
+end_col
+\family default
+:
+ the ending column as 
+\family typewriter
+int
+\end_layout
+
+\begin_layout Enumerate
+
+\family typewriter
+coordinates
+\family default
+:
+ the coordinates of each cell of the row as 
+\family typewriter
+List[Tuple[int,
+ int]]
 \end_layout
 
 \end_deeper

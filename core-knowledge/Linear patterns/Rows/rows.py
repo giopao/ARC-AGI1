@@ -1,70 +1,100 @@
+from dataclasses import dataclass
+from typing import Dict, List, Tuple
 import numpy as np
-from dataclasses import dataclass, field
-from typing import Dict
-from numpy.typing import NDArray
 
 
 @dataclass
 class Row:
-    """Represents a horizontal monocolor row structure in an ARC-AGI matrix."""
-
+    abstract_description: str
     length: int
     color: int
     row_index: int
-    start_col: int
     end_col: int
-    coordinates: NDArray[np.int_]
-    abstract_description: str = field(default="Rows", init=False)
+    coordinates: List[Tuple[int, int]]
 
 
-def find_rows(matrix: NDArray[np.int_]) -> Dict[str, Row]:
-    """Identifies all horizontal monocolor rows of length >= 2 (excluding color 0)
-
-    within a 2D integer matrix.
-
-    Args:
-        matrix: A 2D list of integers (0-9), where 0 represents black.
-
-    Returns:
-        A dictionary mapping unique row IDs (e.g., "row_0") to Row objects.
+def identify_rows(
+    grid: np.ndarray, where_grid: np.ndarray
+) -> Dict[int, Row]:
     """
- 
-    num_rows = matrix.shape[0]
-    num_cols = matrix.shape[1]
-    detected_rows: Dict[str, Row] = {}
-    row_counter = 0
+    Identifies horizontal single-color rows of thickness 1 and length >= 2
+    within the masked region of an ARC-AGI-style grid using a vertical-slice RLE scan.
+    """
+    if grid.shape != where_grid.shape:
+        raise ValueError("grid and where_grid must have the exact same dimensions.")
+    if grid.ndim != 2:
+        raise ValueError("Inputs must be 2D matrices.")
 
-    for r in range(num_rows):
-        c = 0
-        while c < num_cols:
-            current_color = matrix[r][c]
+    num_rows, num_cols = grid.shape
+    rows_dict: Dict[int, Row] = {}
+    row_id_counter = 0
 
-            # Constraint 9: Ignore black cells (color 0)
-            if current_color == 0:
-                c += 1
-                continue
+    # Active runs mapped by row_index -> (color, start_col, length)
+    active_runs: Dict[int, Tuple[int, int, int]] = {}
 
-            # Expand horizontally as long as the color matches (Constraints 1 & 4)
-            start_col = c
-            while c < num_cols and matrix[r][c] == current_color:
-                c += 1
-            end_col = c - 1
+    def finalize_run(r_idx: int, color: int, start_c: int, length: int) -> None:
+        nonlocal row_id_counter
+        # Constraints: length >= 2 and color != 0 (exclude black)
+        if length >= 2 and color != 0:
+            end_c = start_c + length - 1
+            coords = [(r_idx, c) for c in range(start_c, end_c + 1)]
+            rows_dict[row_id_counter] = Row(
+                abstract_description="Rows",
+                length=length,
+                color=int(color),
+                row_index=r_idx,
+                end_col=end_c,
+                coordinates=coords,
+            )
+            row_id_counter += 1
 
-            length = end_col - start_col + 1
+    # Step 1: Iterate column by column (vertical slices)
+    for col in range(num_cols):
+        grid_slice = grid[:, col]
+        mask_slice = where_grid[:, col]
 
-            # Constraint 7: A row must have at least two cells
-            if length >= 2:
-                coords = [(r, col_idx) for col_idx in range(start_col, c)]
-                row_obj = Row(
-                    length=length,
-                    color=current_color,
-                    row_index=r,
-                    start_col=start_col,
-                    end_col=end_col,
-                    coordinates=coords,
-                )
-                detected_rows[f"row_{row_counter}"] = row_obj
-                row_counter += 1
+        # Step 2: Perform 1D Run-Length Encoding down the current vertical slice
+        r = 0
+        while r < num_rows:
+            is_valid = bool(mask_slice[r])
+            curr_val = int(grid_slice[r]) if is_valid else -1
 
-    return detected_rows
+            # Find the vertical extent of identical (is_valid, curr_val)
+            run_end = r + 1
+            while run_end < num_rows:
+                next_valid = bool(mask_slice[run_end])
+                next_val = int(grid_slice[run_end]) if next_valid else -1
+                if next_valid == is_valid and next_val == curr_val:
+                    run_end += 1
+                else:
+                    break
 
+            # Step 3: Process every horizontal track r_idx within this vertical RLE segment
+            for r_idx in range(r, run_end):
+                if not is_valid or curr_val == 0:
+                    # Masked-out cell or black cell breaks any active horizontal run
+                    if r_idx in active_runs:
+                        prev_color, start_c, length = active_runs.pop(r_idx)
+                        finalize_run(r_idx, prev_color, start_c, length)
+                else:
+                    if r_idx in active_runs:
+                        prev_color, start_c, length = active_runs[r_idx]
+                        if prev_color == curr_val:
+                            # Extend the existing horizontal row
+                            active_runs[r_idx] = (prev_color, start_c, length + 1)
+                        else:
+                            # Color changed on the same horizontal line: finalize old, start new
+                            finalize_run(r_idx, prev_color, start_c, length)
+                            active_runs[r_idx] = (curr_val, col, 1)
+                    else:
+                        # Start a new horizontal run
+                        active_runs[r_idx] = (curr_val, col, 1)
+
+            r = run_end
+
+    # Step 4: Flush any runs that reached the right border of the grid
+    for r_idx in sorted(active_runs.keys()):
+        prev_color, start_c, length = active_runs[r_idx]
+        finalize_run(r_idx, prev_color, start_c, length)
+
+    return rows_dict
