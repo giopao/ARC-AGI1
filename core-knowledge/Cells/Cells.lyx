@@ -367,18 +367,37 @@ State variables
 \end_layout
 
 \begin_layout Enumerate
-abstract description:
- 
+
 \family typewriter
-Cell
+abstract_description
+\family default
+:
+ equal to the string 
+\family typewriter
+'Cells'
 \end_layout
 
 \begin_layout Enumerate
+
+\family typewriter
 color
+\family default
+:
+ the color of the cell as 
+\family typewriter
+int
 \end_layout
 
 \begin_layout Enumerate
-coordinate
+
+\family typewriter
+coordinates
+\family default
+:
+ the coordinates of the cell as a trivial 
+\family typewriter
+List[Tuple[int,
+ int]]
 \end_layout
 
 \begin_layout Section
@@ -428,6 +447,174 @@ Remarks and special cases
 
 \begin_layout Enumerate
 none
+\end_layout
+
+\begin_layout Section
+Prompt
+\end_layout
+
+\begin_layout Standard
+Write a Python program that takes the following as input:
+\end_layout
+
+\begin_layout Enumerate
+A two-dimensional matrix NDArray called 
+\family typewriter
+'grid'
+\family default
+ (similar to those in the ARC-AGI dataset) containing integers between 0 and 9,
+ which represent various colors.
+\end_layout
+
+\begin_layout Enumerate
+A boolean matrix called 
+\family typewriter
+'where_grid'
+\family default
+ having the same dimensions of 
+\family typewriter
+'grid'.
+\end_layout
+
+\begin_layout Standard
+The Python function must identifies the presence of "cells" within the submatrix of 
+\family typewriter
+grid
+\family default
+ where the boolean matrix 
+\family typewriter
+where_grid
+\family default
+ is 
+\family typewriter
+True
+\family default
+,
+ and must adhere to the following constraints:
+\end_layout
+
+\begin_layout Enumerate
+Cells are single elements of 
+\family typewriter
+grid
+\family default
+,
+ i.e.
+ element with only one 
+\family typewriter
+(row,
+ col)
+\family default
+ coordinates in the grid,
+ and having a non-black color 
+\family typewriter
+col
+\family default
+.
+ 
+\end_layout
+
+\begin_layout Enumerate
+Cells do not touch other objects having the same color 
+\family typewriter
+col
+\family default
+ of the cell.
+\end_layout
+
+\begin_layout Enumerate
+Cells of color 
+\family typewriter
+col
+\family default
+ are surrounded by black cells or they can touch other objects in 
+\family typewriter
+grid
+\family default
+ but having a color different from 
+\family typewriter
+col
+\family default
+.
+ Therefore,
+ distinct cells cannot touch one another (neither at an angle) and they can share the same color only if they are completely separated.
+\end_layout
+
+\begin_layout Enumerate
+The program must output a dictionary of "cell" objects,
+ containing all the cells identified within 
+\family typewriter
+grid
+\family default
+ but included in 
+\family typewriter
+where_grid
+\family default
+.
+ The keys of this dictionary are integer number starting from 0
+\end_layout
+
+\begin_layout Enumerate
+A cell can touch the borders of the input 
+\family typewriter
+grid
+\family default
+ matrix.
+\end_layout
+
+\begin_layout Enumerate
+The algorithm must not depend on the background color.
+\end_layout
+
+\begin_layout Enumerate
+Do not include black cells.
+\end_layout
+
+\begin_layout Enumerate
+Output of the function:
+ Each cell object in the output dictionary must include the following attributes:
+\end_layout
+
+\begin_deeper
+\begin_layout Enumerate
+
+\family typewriter
+abstract_description
+\family default
+:
+ equal to the string 
+\family typewriter
+'Cells'
+\family default
+ (plural);
+\end_layout
+
+\begin_layout Enumerate
+
+\family typewriter
+color
+\family default
+:
+ the color of the diagonal as 
+\family typewriter
+int
+\end_layout
+
+\begin_layout Enumerate
+
+\family typewriter
+coordinates
+\family default
+:
+ the coordinates of the cell as a trivial 
+\family typewriter
+List[Tuple[int,
+ int]]
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+Include in your answer a detailed description of the implemented algorithm and possible tests in a code containing tests examples.
 \end_layout
 
 \end_body
