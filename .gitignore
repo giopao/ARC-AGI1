@@ -12,3 +12,4 @@ experiments/Doc/ARC-AGI1 algorithm - notes+P-.lyx
 core-knowledge/Linear patterns/Rows/__pycache__/rows.cpython-312.pyc
 core-knowledge/Linear patterns/Columns/__pycache__/columns.cpython-312.pyc
 experiments/verification interface/__pycache__/visualize_arc_grid.cpython-312.pyc
+*.pyc
