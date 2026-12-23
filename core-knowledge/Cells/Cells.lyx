@@ -441,6 +441,38 @@ Cells
 Cells
 \end_layout
 
+\begin_layout Enumerate
+
+\family typewriter
+row 
+\begin_inset Formula $\xra{\text{in}}$
+\end_inset
+
+ Numbers
+\family default
+ for 
+\family typewriter
+Cell.coordinates[0][0]
+\family default
+ (abscissa in matrix coordinates)
+\end_layout
+
+\begin_layout Enumerate
+
+\family typewriter
+col 
+\begin_inset Formula $\xra{\text{in}}$
+\end_inset
+
+ Numbers
+\family default
+ for 
+\family typewriter
+Cell.coordinates[0][1]
+\family default
+ (ordinate in matrix coordinates)
+\end_layout
+
 \begin_layout Section
 Remarks and special cases
 \end_layout
