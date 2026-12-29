@@ -26,7 +26,7 @@ if path_file:
     with open(path_file, 'r', encoding='utf-8') as file:
         test = json.load(file)
         test_grid = np.array(test['grid'])
-        where_test_grid = test_grid >= 0 # here one can test identification of rows in submatrix
+        where_test_grid = (test_grid >= 0) # here one can test identification of rows in submatrix
         
     detected_cells = identify_cells(test_grid, where_test_grid)
     p = Path(path_file)
