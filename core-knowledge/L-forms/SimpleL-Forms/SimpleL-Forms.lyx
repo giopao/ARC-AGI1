@@ -268,6 +268,8 @@ End
 \output_sync 0
 \bibtex_command default
 \index_command default
+\float_placement class
+\float_alignment class
 \paperfontsize default
 \spacing single
 \use_hyperref true
@@ -281,7 +283,7 @@ End
 \pdf_backref false
 \pdf_pdfusetitle true
 \papersize default
-\use_geometry false
+\use_geometry true
 \use_package amsmath 2
 \use_package amssymb 2
 \use_package cancel 1
@@ -309,6 +311,10 @@ End
 \shortcut idx
 \color #008000
 \end_index
+\leftmargin 2cm
+\topmargin 2cm
+\rightmargin 2cm
+\bottommargin 2cm
 \secnumdepth 3
 \tocdepth 3
 \paragraph_separation indent
@@ -344,7 +350,7 @@ Examples with maximal dopamine
 
 \begin_layout Enumerate
 By definition,
- a SimpleL-form is the disjoint union of an 
+ a SimpleL-form is the union of an 
 \begin_inset Quotes eld
 \end_inset
 
@@ -369,7 +375,8 @@ vertex
 \begin_inset Quotes erd
 \end_inset
 
- (cell).
+ (single pixel).
+ The two arms share the vertex.
 \end_layout
 
 \begin_layout Section
@@ -380,8 +387,8 @@ Examples with lower dopamine
 none:
  if there is a hole in an arm,
  it means that we get another SimpleL-form with a shorter arm.
- We cannot have a hole in the single cell vertex.
- 
+ We cannot have a hole in the single pixel vertex,
+ otherwise is not a SimpleL-form anymore.
 \end_layout
 
 \begin_layout Section
@@ -407,8 +414,10 @@ Internal entities
 \end_layout
 
 \begin_layout Enumerate
-'Cell':
+'Vertex':
  SimpleL-form's vertex.
+ In principle,
+ it is not a 'Cell' because it is not surrounded by pixels of different colors.
 \end_layout
 
 \begin_layout Section
@@ -438,7 +447,7 @@ All the previous internal entities and their state
 length
 \family default
 :
- as length of horizontal arm + length of vertical arm + 1 as 
+ as length of horizontal arm + length of vertical - 1 arm as 
 \family typewriter
 int
 \end_layout
@@ -477,7 +486,7 @@ SimpleL-Forms
 \begin_layout Enumerate
 
 \family typewriter
-L-Forms 
+SimpleL-Forms 
 \begin_inset Formula $\xra{\text{in}}\mathcal{I}_{k}$
 \end_inset
 
@@ -485,24 +494,24 @@ L-Forms
 \family default
  or 
 \family typewriter
-L-Forms 
+SimpleL-Forms 
 \begin_inset Formula $\xra{\text{in}}\mathcal{S}_{k}$
 \end_inset
 
 
 \family default
- whenever we find an 
+ whenever we find a 
 \family typewriter
-L-Forms
+SimpleL-Forms
 \family default
 .
- Each one of these interaction has a counter in its goods.
+ Each one of these interactions has a counter in its goods.
 \end_layout
 
 \begin_layout Enumerate
 
 \family typewriter
-Simple_L-Forms 
+SimpleL-Forms 
 \begin_inset Formula $\xra{\text{included}}$
 \end_inset
 
@@ -512,11 +521,11 @@ Simple_L-Forms
 \begin_layout Enumerate
 
 \family typewriter
-Cells 
+Vertices 
 \begin_inset Formula $\xra{\text{ are parts of }}$
 \end_inset
 
- L-Forms
+ SimpleL-Forms
 \family default
  (vertex)
 \end_layout
@@ -528,7 +537,7 @@ Rows
 \begin_inset Formula $\xra{\text{ are parts of }}$
 \end_inset
 
- L-Forms
+ SimpleL-Forms
 \family default
  (horizontal arm)
 \end_layout
@@ -540,7 +549,7 @@ Columns
 \begin_inset Formula $\xra{\text{ are parts of }}$
 \end_inset
 
- L-Forms
+ SimpleL-Forms
 \family default
  (vertical arm)
 \end_layout
@@ -550,7 +559,7 @@ We could also consider
 \family typewriter
 Rows,
  Columns,
- Cells 
+ Vertices 
 \begin_inset Formula $\xra{\text{ are parts of }}$
 \end_inset
 
@@ -584,7 +593,53 @@ Remarks and special cases
 
 \begin_layout Enumerate
 In this core-knowledge,
- we do not consider L-form made of sloped arms
+ we do not consider L-form made of sloped arms.
+\end_layout
+
+\begin_layout Enumerate
+We are modeling 
+\emph on
+subconscious
+\emph default
+ processes where we 
+\emph on
+clearly
+\emph default
+ recognize 
+\begin_inset Quotes eld
+\end_inset
+
+simple L-forms
+\begin_inset Quotes erd
+\end_inset
+
+.
+ Therefore,
+ two L-forms of the same color and touching only at a vertex are clearly recognized as 
+\begin_inset Quotes eld
+\end_inset
+
+SimpleL-forms
+\begin_inset Quotes erd
+\end_inset
+
+;
+ if they touch on a side and they have different colors,
+ they are also clearly recognized as 
+\begin_inset Quotes eld
+\end_inset
+
+SimpleL-Forms
+\begin_inset Quotes erd
+\end_inset
+
+.
+ The recognition is not so clear if we consider L-forms included in a filled rectangle,
+ or touching on a side,
+ or sharing an arm or inside a T-form,
+ etc.
+ The recognition of L-forms inside these figures is more a rational process and not a subconscious one,
+ and is not considered here.
 \end_layout
 
 \begin_layout Section
@@ -624,7 +679,7 @@ A two-dimensional matrix NDArray called 'grid' (similar to those in the ARC-AGI 
 \begin_inset Quotes eld
 \end_inset
 
-cells
+pixels
 \begin_inset Quotes erd
 \end_inset
 
@@ -639,14 +694,52 @@ A boolean matrix called 'where_grid' having the same dimensions of 'grid'
 
 \begin_layout Standard
 The Python function must identifies the presence of "SimpleL-forms" within the submatrix of 'grid' where the boolean matrix 'where_grid' is 'True',
- and must adhere to the following definitions,
+ and must consider the following uploaded programs and must adhere to the following definitions,
  constraints,
  calculations and outputs.
 \end_layout
 
 \begin_layout Standard
 \noindent
-Definition:
+Uploaded programs:
+\end_layout
+
+\begin_layout Enumerate
+\begin_inset Argument 1
+status open
+
+\begin_layout Plain Layout
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+label=Upl
+\backslash
+arabic*)
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+'rows.py'
+\end_layout
+
+\begin_layout Enumerate
+'columns.py'
+\end_layout
+
+\begin_layout Enumerate
+'cells.py'
+\end_layout
+
+\begin_layout Standard
+\noindent
+Definitions:
 \end_layout
 
 \begin_layout Enumerate
@@ -680,7 +773,9 @@ SimpleL-form
 \end_inset
 
  is the union of a row,
- a column and a single cell touching in an L-form.
+ a column sharing a single side pixel,
+ i.e.
+ creating a single 90 degree angle.
 \end_layout
 
 \begin_layout Enumerate
@@ -708,7 +803,7 @@ The column is called the
 \begin_inset Quotes eld
 \end_inset
 
-verical arm
+vertical arm
 \begin_inset Quotes erd
 \end_inset
 
@@ -724,7 +819,7 @@ SimpleL-form
 \end_layout
 
 \begin_layout Enumerate
-The cell is called the 
+The single shared pixel is called the 
 \begin_inset Quotes eld
 \end_inset
 
@@ -755,7 +850,84 @@ SimpleL-forms
 \end_layout
 
 \begin_layout Enumerate
-The arms and the vertex touch but do not share cells.
+Arms and vertex form a single 90 degree angle.
+\end_layout
+
+\begin_layout Enumerate
+The arms share only the vertex.
+\end_layout
+
+\begin_layout Enumerate
+Call 
+\begin_inset Quotes eld
+\end_inset
+
+short horizontal arm
+\begin_inset Quotes erd
+\end_inset
+
+ all the pixels of the horizontal arm different from the vertex.
+ 
+\end_layout
+
+\begin_layout Enumerate
+Call 
+\begin_inset Quotes eld
+\end_inset
+
+short vertical arm
+\begin_inset Quotes erd
+\end_inset
+
+ all the pixels of the vertical arm different from the vertex.
+\end_layout
+
+\begin_layout Enumerate
+SimpleL-forms are of 
+\begin_inset Quotes eld
+\end_inset
+
+type 1
+\begin_inset Quotes erd
+\end_inset
+
+ if all the pixels of the short horizontal arm are below the short vertical arm and the short horizontal arm is on the right of the short vertical arm.
+\end_layout
+
+\begin_layout Enumerate
+SimpleL-forms are of 
+\begin_inset Quotes eld
+\end_inset
+
+type 2
+\begin_inset Quotes erd
+\end_inset
+
+ if all the pixels of the short horizontal arm are above the short vertical arm and the short horizontal arm is on the right of the short vertical arm.
+\end_layout
+
+\begin_layout Enumerate
+SimpleL-forms are of 
+\begin_inset Quotes eld
+\end_inset
+
+type 3
+\begin_inset Quotes erd
+\end_inset
+
+ if all the pixels of the short horizontal arm are above the short vertical arm and the short horizontal arm is on the left of the short vertical arm.
+\end_layout
+
+\begin_layout Enumerate
+SimpleL-forms are of 
+\begin_inset Quotes eld
+\end_inset
+
+type 4
+\begin_inset Quotes erd
+\end_inset
+
+ if all the pixels of the short horizontal arm are below the short vertical arm and the short horizontal arm is on the left of the short vertical arm.
 \end_layout
 
 \begin_layout Standard
@@ -805,8 +977,20 @@ SimpleL-forms
 \begin_inset Quotes erd
 \end_inset
 
- may touch one another at a vertex of grid's cell,
+ may touch one another at a vertex of grid's pixel,
  and in this case they can also be of the same color.
+\end_layout
+
+\begin_layout Enumerate
+Distinct 
+\begin_inset Quotes eld
+\end_inset
+
+SimpleL-forms
+\begin_inset Quotes erd
+\end_inset
+
+ of the same color cannot share any pixel.
 \end_layout
 
 \begin_layout Enumerate
@@ -814,7 +998,29 @@ A "SimpleL-form" can touch the borders of the input 'grid' matrix.
 \end_layout
 
 \begin_layout Enumerate
-In a "SimpleL-form" arms can also have length = 1.
+Inside any block of pixels having only one color there are no 
+\begin_inset Quotes eld
+\end_inset
+
+SimpleL-forms
+\begin_inset Quotes erd
+\end_inset
+
+.
+ For example,
+ inside a filled rectangle there are no 
+\begin_inset Quotes eld
+\end_inset
+
+SimpleL-forms
+\begin_inset Quotes erd
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Enumerate
+In a "SimpleL-form" arms can also have length = 2.
 \end_layout
 
 \begin_layout Enumerate
@@ -830,7 +1036,7 @@ SimpleL-forms
 \end_layout
 
 \begin_layout Enumerate
-In sets of colored cells,
+Within sets of pixels of at least two colors,
  the program has to identify included 
 \begin_inset Quotes eld
 \end_inset
@@ -839,7 +1045,7 @@ SimpleL-forms
 \begin_inset Quotes erd
 \end_inset
 
-.
+ satisfying the previous constraints.
 \end_layout
 
 \begin_layout Standard
@@ -868,30 +1074,18 @@ arabic*)
 
 \end_inset
 
-Use the uploaded functions 'identify_rows.py' and 'identify_colums.py' to find horizontal and vertical arms.
- However,
- these function will also include the vertex;
- therefore create a new 'Row' object and a new 'Column' object by subtracting this vertex cell but keeping all the other cells and consequently modifying the attributes of these arms.
+Use the 'Row' class in the uploaded function 'rows.py' and the 'Column' class in the uploaded function 'colums.py' to define resp.
+ horizontal and vertical arm of the 'SimpleL-form'.
+ 
 \end_layout
 
 \begin_layout Enumerate
-From 'cells.py' take the class 'Cell' and use this class to instantiate the vertex of the 'SimpleL-form'.
+Define a new class 'Vertex' for the vertex of the L-form.
+ This 'Vertex' class must have the same attributes of the 'Cell' class in the uploaded function 'cells.py'.
 \end_layout
 
 \begin_layout Enumerate
-Set the attribute 'horizontal_arm' of the 'SimpleL_form
-\begin_inset Quotes erd
-\end_inset
-
- object as this 'Row' object.
-\end_layout
-
-\begin_layout Enumerate
-Set the attribute 'vertical_arm' of the 'SimpleL_form
-\begin_inset Quotes erd
-\end_inset
-
- object as this 'Row' object.
+Calculate the 'length' attribute of the SimpleL-form 'self' as 'self.horizontal_arm + self.vertical_arm' - 1
 \end_layout
 
 \begin_layout Standard
@@ -921,15 +1115,7 @@ arabic*)
 \end_inset
 
 The program must output a dictionary of 'SimpleL_form' objects,
- containing all the 
-\begin_inset Quotes eld
-\end_inset
-
-SimpleL-forms
-\begin_inset Quotes erd
-\end_inset
-
- identified within the given matrix.
+ containing all the SimpleL-forms identified within the given matrix.
  The keys of this dictionary are integer numbers starting from 0.
 \end_layout
 
@@ -943,11 +1129,7 @@ Each 'SimpleL_form' object must include the following attributes:
 
 \begin_deeper
 \begin_layout Enumerate
-
-\family typewriter
-abstract_description
-\family default
-:
+'abstract_description':
  equal to the string 'SimpleL-form
 \family typewriter
 s
@@ -956,53 +1138,49 @@ s
 \end_layout
 
 \begin_layout Enumerate
-
-\family typewriter
-horizontal_arm
-\family default
-:
+'horizontal_arm':
  calculated as specified above.
 \end_layout
 
 \begin_layout Enumerate
-
-\family typewriter
-vertical_arm
-\family default
-:
+'vertical_arm':
  calculated as specified above.
 \end_layout
 
 \begin_layout Enumerate
-
-\family typewriter
-vertex
-\family default
-:
+'vertex':
  calculated as specified above.
 \end_layout
 
 \begin_layout Enumerate
-
-\family typewriter
-length
-\family default
-:
- as length of horizontal arm + length of vertical arm + 1 as 
+'length':
+ calculated as specified above as 
 \family typewriter
 int
 \end_layout
 
 \begin_layout Enumerate
-
-\family typewriter
-coordinates
-\family default
-:
+'coordinates':
  the coordinates of each cell of the SimpleL-Form as 
 \family typewriter
 List[Tuple[int,
  int]].
+\end_layout
+
+\begin_layout Enumerate
+'type':
+ the type of 
+\begin_inset Quotes eld
+\end_inset
+
+SimpleL-form
+\begin_inset Quotes erd
+\end_inset
+
+ as 1,
+ 2,
+ 3,
+ 4 defined as above.
 \end_layout
 
 \end_deeper
