@@ -356,29 +356,40 @@ consider synaptic plasticity
 \end_layout
 
 \begin_layout Enumerate
-recognize if there are closed curves and subdivide the searching in the interior and exterior of these curves.
- Then consider possible complex entities containing each closed curve
+recognize if there are 
+\begin_inset Quotes eld
+\end_inset
+
+closed curves
+\begin_inset Quotes erd
+\end_inset
+
+ and subdivide the searching in the interior and exterior of these curves.
 \end_layout
 
 \begin_layout Enumerate
-first try a recognition in each connected component in these interiors and exteriors
+Consider possible complex entities containing each closed curve.
 \end_layout
 
 \begin_layout Enumerate
-flag every recognized entity,
- and try only on the remaining components or interiors/exteriors
+First try a recognition in each connected component in these interiors and exteriors.
 \end_layout
 
 \begin_layout Enumerate
-if all cells are flagged,
+Flag every recognized entity,
+ and try only on the remaining components or interiors/exteriors.
+\end_layout
+
+\begin_layout Enumerate
+If all cells are flagged,
  then stop.
  In this way,
- we give higher priority to entities frequently recognized in past puzzles and stop without searching for all entities if the cells are all flagged
+ we give higher priority to entities frequently recognized in past puzzles and stop without searching for all entities if the cells are all flagged.
 \end_layout
 
 \begin_layout Enumerate
-only if the puzzle is not solved,
- then try a brute force searching in case improbable entities are important to solve the puzzle
+Only if the puzzle is not solved,
+ then try a brute force searching in case improbable entities are important to solve the puzzle.
 \end_layout
 
 \end_deeper
